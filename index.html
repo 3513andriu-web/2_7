@@ -1,99 +1,12 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Matrix Chat</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/alpinejs" defer></script>
+    <meta charset="UTF-8">
+    <title>Привіт, Electron!</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
 </head>
-<body class="bg-gray-100 flex items-center justify-center h-screen">
-
-<div x-data="chatApp()" class="bg-white p-6 rounded shadow-md w-[450px]">
-  <!-- Форма входу -->
-  <template x-if="!accessToken">
-    <div>
-      <h2 class="text-xl font-bold mb-4 text-center">Вхід до Matrix</h2>
-      <input x-model="username"
-             placeholder="Matrix ID (наприклад, @3513andriu:matrix.org)"
-             class="border p-2 w-full mb-2 rounded" />
-      <input x-model="password" type="password"
-             placeholder="Пароль"
-             class="border p-2 w-full mb-2 rounded" />
-      <button @click="login()"
-              class="bg-blue-500 hover:bg-blue-600 text-white p-2 w-full rounded transition">
-              Увійти
-      </button>
-      <p x-text="error" class="text-red-500 mt-2 text-center"></p>
-    </div>
-  </template>
-
-  <!-- Панель після успішного входу -->
-  <template x-if="accessToken">
-    <div class="flex flex-col h-[550px]">
-      <h1 class="text-lg font-bold mb-2 text-green-600 text-center">
-        ✅ Ви успішно авторизувались!
-      </h1>
-      <div class="mb-2 p-2 bg-gray-200 rounded text-sm break-words">
-        <span class="font-bold">Ваш Matrix ID:</span>
-        <span x-text="userId ? userId : 'Завантаження...'"></span>
-      </div>
-      <div class="mt-4 text-sm text-gray-700">
-        <h2 class="font-semibold mb-1">Моє резюме:</h2>
-        <p>
-          Ім’я: Андрій Мельничук<br>
-          Студент групи С-35<br>
-          Навчаюсь створювати PWA-додатки з використанням TailwindCSS та Alpine.js<br>
-          Matrix-ID: @3513andriu:matrix.org
-        </p>
-      </div>
-    </div>
-  </template>
-</div>
-
-<script>
-function chatApp() {
-  return {
-    username: '',
-    password: '',
-    accessToken: '',
-    userId: '',
-    error: '',
-    async login() {
-      try {
-        // Запит до офіційного Matrix API
-        const res = await fetch('https://matrix.org/_matrix/client/r0/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'm.login.password',
-            identifier: {
-              type: 'm.id.user',
-              user: this.username
-            },
-            password: this.password
-          })
-        });
-
-        const data = await res.json();
-        console.log('Matrix response:', data);
-
-        if (data.access_token) {
-          this.accessToken = data.access_token;
-          this.userId = data.user_id;
-          this.error = '';
-        } else if (data.error) {
-          this.error = '❌ Невірний логін або пароль.';
-        } else {
-          this.error = '⚠️ Помилка при авторизації.';
-        }
-      } catch (e) {
-        this.error = '⚠️ Помилка під час підключення до сервера Matrix.';
-        console.error(e);
-      }
-    }
-  }
-}
-</script>
-
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>👋 Привіт зі світу Electron!</h1>
+    <p>дякую за увагу.</p>
 </body>
 </html>
