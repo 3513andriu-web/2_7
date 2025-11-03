@@ -1,0 +1,11 @@
+.sidebar li {
+  padding: 8px;
+  transition: background-color 0.2s;
+}
+.sidebar li:hover {
+  background-color: #e0e7ff;
+}
+.sidebar li.active {
+  background-color: #bfdbfe;
+  font-weight: 500;
+}

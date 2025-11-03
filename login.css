@@ -1,0 +1,6 @@
+.login-form input {
+  border-color: #cbd5e1;
+}
+.login-form button {
+  transition: background-color 0.3s;
+}
