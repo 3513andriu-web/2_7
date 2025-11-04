@@ -1,20 +1,23 @@
 <template x-if="accessToken">
-  <div class="sidebar p-4 bg-gray-50 border-r border-gray-200 overflow-y-auto">
-    <h2 class="text-xl font-bold mb-4">Rooms</h2>
-    <div class="room-list space-y-1 px-4">
-      <template x-for="room in rooms" :key="room.roomId">
-        <li
-          @click="switchRoom?.(room.roomId)"
-          :class="{ 'active': room.roomId === roomId }"
-          x-text="room.name || room.roomId"
-          class="cursor-pointer rounded-lg p-2"
-        ></li>
-      </template>
+  <div class="w-64 border-r p-4 bg-gray-50 flex flex-col justify-between">
+    <div>
+      <h2 class="text-xl font-bold mb-3">Rooms</h2>
+      <ul class="space-y-1">
+        <template x-for="room in rooms" :key="room.roomId">
+          <li @click="switchRoom(room.roomId)"
+              :class="{'bg-blue-100': roomId === room.roomId}"
+              class="cursor-pointer p-2 rounded hover:bg-blue-50">
+            <span x-text="room.name || room.roomId"></span>
+          </li>
+        </template>
+      </ul>
+
+      <div class="mt-4">
+        <input x-model="newRoomName" placeholder="New room name" class="border p-1 w-full rounded mb-2">
+        <button @click="createRoom()" class="bg-green-500 text-white p-2 w-full rounded hover:bg-green-600">Create Room</button>
+      </div>
     </div>
-    <div class="mt-4">
-      <input x-model="newRoomName" placeholder="New room name" class="border p-2 w-full mb-2 rounded">
-      <button @click="createRoom()" class="bg-indigo-500 text-white p-2 w-full rounded hover:bg-indigo-600 transition">Create Room</button>
-      <p x-show="newRoomId" class="text-sm text-gray-600 mt-1">Room ID: <span x-text="newRoomId"></span></p>
-    </div>
+
+    <button @click="logout()" class="bg-red-500 text-white p-2 rounded hover:bg-red-600 mt-4">Logout</button>
   </div>
 </template>

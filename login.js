@@ -14,17 +14,22 @@ async function login() {
     if (data.access_token) {
       this.accessToken = data.access_token;
       this.userId = data.user_id;
+      localStorage.setItem('matrix_token', data.access_token);
+      localStorage.setItem('matrix_user', data.user_id);
       await this.fetchRoomsWithNames();
-      this.fetchMessages?.();
-      setInterval(() => {
-        this.fetchRoomsWithNames();
-        this.fetchMessages?.();
-      }, 5000);
+      await this.fetchMessages();
     } else {
-      this.error = 'Login failed: ' + (data.error || 'Unknown error');
+      this.error = 'Login failed';
     }
   } catch (e) {
-    this.error = 'Error during login: ' + e.message;
-    console.error(e);
+    this.error = 'Network error';
   }
+}
+
+function logout() {
+  localStorage.clear();
+  this.accessToken = '';
+  this.userId = '';
+  this.rooms = [];
+  this.messages = [];
 }

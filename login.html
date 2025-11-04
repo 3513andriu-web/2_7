@@ -1,9 +1,11 @@
 <template x-if="!accessToken">
-  <div class="login-form">
-    <h2 class="text-xl font-bold mb-4">Login</h2>
-    <input x-model="username" placeholder="Username (e.g., @user:matrix.org)" class="border p-2 w-full mb-2 rounded">
-    <input x-model="password" type="password" placeholder="Password" class="border p-2 w-full mb-2 rounded">
-    <button @click="login()" class="bg-blue-500 text-white p-2 w-full rounded hover:bg-blue-600 transition">Login</button>
-    <p x-text="error" class="text-red-500 mt-2"></p>
+  <div class="absolute inset-0 flex justify-center items-center bg-gray-100 bg-opacity-80">
+    <div class="bg-white shadow-lg rounded-lg p-6 w-96">
+      <h2 class="text-2xl font-bold mb-4 text-center">Matrix Login</h2>
+      <input x-model="username" placeholder="@user:matrix.org" class="border p-2 w-full mb-2 rounded">
+      <input x-model="password" type="password" placeholder="Password" class="border p-2 w-full mb-3 rounded">
+      <button @click="login()" class="bg-blue-500 text-white p-2 w-full rounded hover:bg-blue-600">Login</button>
+      <p x-text="error" class="text-red-500 mt-2 text-center"></p>
+    </div>
   </div>
 </template>
